@@ -1,0 +1,33 @@
+#Basic expense management program
+# this program will store values in dictionary
+#so lets start
+#empty dictionary to store expenses
+exp={}
+running = True
+#input expenses
+while running:
+    name= input("enter expense name:")#like food,clothes,utilises etc
+    amount= float(input("enter the amount::"))
+    
+    # now lets store it into the dictionary
+    exp[name]=amount
+    while True:
+        choice=input("do you want to add more?(yes/no):")
+        ch= choice.lower()
+        if ch == 'yes':
+            break   #breaks inner loop 
+        if ch == "no":
+            running = False
+            print("exiting.......")
+            break
+        else:
+            print("ivalid operation  only enter (yes/no)")
+            continue
+# display expenses
+print("expenses:::")
+for i,j  in exp.items():
+    print("product name ::",i,"------price ::",j)
+#total expense
+total = sum(exp.values())
+print("your total expense is:",total)
+
